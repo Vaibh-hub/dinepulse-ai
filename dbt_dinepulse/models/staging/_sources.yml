@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'DINEPULSE_DB') }}"
+    schema: BRONZE
+    description: Raw immutable relational CSV datasets ingested from Amazon S3 via COPY INTO.
+    tables:
+      - name: raw_cities
+        description: Reference city and delivery zone master data (100 rows at scale=1.0).
+      - name: raw_customers
+        description: Registered customer accounts (120,000 rows at scale=1.0).
+      - name: raw_restaurants
+        description: Partner restaurant catalog (5,000 rows at scale=1.0).
+      - name: raw_menu_items
+        description: Menu items offered by restaurants (74,900 rows at scale=1.0).
+      - name: raw_delivery_partners
+        description: Delivery fleet riders (20,000 rows at scale=1.0).
+      - name: raw_orders
+        description: Order lifecycle transactions (500,000 rows at scale=1.0).
+        loaded_at_field: _INGESTED_AT
+        freshness:
+          warn_after: { count: 24, period: hour }
+          error_after: { count: 48, period: hour }
+      - name: raw_reviews
+        description: Customer text reviews and star ratings (280,000 rows at scale=1.0).
+        loaded_at_field: _INGESTED_AT
+        freshness:
+          warn_after: { count: 24, period: hour }
+          error_after: { count: 48, period: hour }
+
+  - name: silver_genai
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'DINEPULSE_DB') }}"
+    schema: SILVER
+    description: OpenAI-enriched tables populated idempotently by Airflow DAGs.
+    tables:
+      - name: review_enrichments
+        description: Structured JSON sentiment, topic, urgency, and churn risk outputs from gpt-4o-mini.

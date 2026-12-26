@@ -1,0 +1,32 @@
+name: "dinepulse_dbt"
+version: "1.0.0"
+config-version: 2
+
+profile: "dinepulse_snowflake"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dinepulse_dbt:
+    staging:
+      +materialized: view
+      +schema: SILVER
+      +tags: ["silver", "staging"]
+    marts:
+      core:
+        +materialized: table
+        +schema: SILVER
+        +tags: ["silver", "core"]
+      analytics:
+        +materialized: table
+        +schema: GOLD
+        +tags: ["gold", "analytics"]

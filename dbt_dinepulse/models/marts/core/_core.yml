@@ -1,0 +1,128 @@
+version: 2
+
+models:
+  - name: dim_cities
+    description: Conformed city dimension table.
+    columns:
+      - name: city_id
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_customers
+    description: Conformed customer dimension (PII fields excluded for analytics/AI safety).
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+      - name: city_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cities')
+              field: city_id
+
+  - name: dim_restaurants
+    description: Conformed restaurant dimension enriched with menu item metrics.
+    columns:
+      - name: restaurant_id
+        tests:
+          - not_null
+          - unique
+      - name: city_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cities')
+              field: city_id
+
+  - name: dim_menu_items
+    description: Conformed menu item dimension.
+    columns:
+      - name: menu_item_id
+        tests:
+          - not_null
+          - unique
+      - name: restaurant_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_restaurants')
+              field: restaurant_id
+
+  - name: dim_delivery_partners
+    description: Conformed delivery partner dimension.
+    columns:
+      - name: partner_id
+        tests:
+          - not_null
+          - unique
+      - name: city_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cities')
+              field: city_id
+
+  - name: fct_orders
+    description: Incremental order fact table merged on order_id with 2-day late-arriving lookback.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: restaurant_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_restaurants')
+              field: restaurant_id
+      - name: partner_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_delivery_partners')
+              field: partner_id
+      - name: city_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cities')
+              field: city_id
+      - name: total_usd
+        tests:
+          - not_null
+
+  - name: fct_reviews
+    description: Incremental review fact table enriched with OpenAI gpt-4o-mini JSON classifications.
+    columns:
+      - name: review_id
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('fct_orders')
+              field: order_id
+      - name: restaurant_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_restaurants')
+              field: restaurant_id
+      - name: rating
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+              quote: false

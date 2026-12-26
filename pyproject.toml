@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dinepulse-ai"
+version = "1.0.0"
+description = "Food-Delivery Data Warehouse & GenAI Analytics Platform (S3, Snowflake, dbt, Airflow, Docker, OpenAI, Streamlit)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Vaibhav Mishra", email = "vaibhavm4285@gmail.com" }]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = ["dbt_dinepulse/target", "dbt_dinepulse/dbt_packages", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

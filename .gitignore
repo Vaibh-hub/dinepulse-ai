@@ -1,0 +1,51 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment & secrets (NEVER commit credentials)
+.env
+.env.local
+.env.*.local
+*.pem
+*.p8
+*.key
+secrets.toml
+.streamlit/secrets.toml
+
+# Local generated raw datasets (1M rows ~150MB+)
+data/raw/
+data/processed/
+*.csv
+*.parquet
+!data/samples/*.csv
+
+# dbt artifacts & credentials
+dbt_dinepulse/target/
+dbt_dinepulse/dbt_packages/
+dbt_dinepulse/logs/
+dbt_dinepulse/profiles.yml
+
+# Airflow local logs & runtime files
+airflow/logs/
+airflow/plugins/
+airflow/airflow.db
+airflow/airflow-webserver.pid
+
+# Testing & linting caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

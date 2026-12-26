@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: mart_city_daily_kpis
+    description: Incremental Gold mart tracking daily GMV, order volume, AOV, cancel rate, and SLA per city.
+    columns:
+      - name: order_date
+        tests:
+          - not_null
+      - name: city_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_cities')
+              field: city_id
+      - name: total_orders
+        tests:
+          - not_null
+      - name: gmv_usd
+        tests:
+          - not_null
+
+  - name: mart_restaurant_performance
+    description: Gold mart combining restaurant order economics with AI review sentiment and churn risk.
+    columns:
+      - name: restaurant_id
+        tests:
+          - not_null
+          - unique
+      - name: total_orders
+        tests:
+          - not_null
+      - name: total_revenue_usd
+        tests:
+          - not_null
+
+  - name: mart_customer_rfm
+    description: Gold customer segmentation mart based on Recency, Frequency, and Monetary value.
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+      - name: rfm_segment
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['champion', 'loyal', 'active', 'at_risk', 'inactive']
+
+  - name: mart_review_insights
+    description: Gold mart summarizing OpenAI gpt-4o-mini review topics, sentiment scores, and urgency.
+    columns:
+      - name: review_date
+        tests:
+          - not_null
+      - name: sentiment
+        tests:
+          - not_null
+      - name: review_count
+        tests:
+          - not_null
