@@ -80,7 +80,7 @@ def run_embedding_job(max_reviews: int | None = None) -> dict[str, int]:
                     [item["review_text"] for item in batch],
                     model=model,
                 )
-                for item, vector in zip(batch, vectors):
+                for item, vector in zip(batch, vectors, strict=True):
                     cur.execute(
                         f"""
                         MERGE INTO {sf.database}.{sf.silver_schema}.REVIEW_EMBEDDINGS tgt

@@ -88,7 +88,7 @@ def load_all_bronze_tables(
                 col_names = [desc[0].lower() for desc in cur.description]
 
                 for row in rows:
-                    record = dict(zip(col_names, row))
+                    record = dict(zip(col_names, row, strict=True))
                     source_file = str(record.get("file", ""))
                     status = str(record.get("status", "UNKNOWN"))
                     rows_parsed = int(record.get("rows_parsed") or 0)

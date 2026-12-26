@@ -20,9 +20,10 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 
-from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
+
+from airflow import DAG
 
 PROJECT_ROOT = "/opt/airflow/project"
 DBT_DIR = f"{PROJECT_ROOT}/dbt_dinepulse"
